@@ -14,7 +14,7 @@
             <flux:navlist variant="outline">
                 <flux:navlist.group :heading="__('Platform')" class="grid">
                     <flux:navlist.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>{{ __('Dashboard') }}</flux:navlist.item>
-                    <flux:navlist.item icon="home" :href="route('task')" :current="request()->routeIs('task')" wire:navigate>{{ __('todolist') }}</flux:navlist.item>
+                    <flux:navlist.item icon="home" :href="route('task.create')" :current="request()->routeIs('task.create')" wire:navigate>{{ __('todolist') }}</flux:navlist.item>
                 </flux:navlist.group>
             </flux:navlist>
 

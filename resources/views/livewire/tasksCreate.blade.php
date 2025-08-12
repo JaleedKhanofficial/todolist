@@ -15,11 +15,12 @@ new class extends Component {
     public $category;
     public $priority;
     public $asigned_to = [];
-    
-    
+
+
 
     #[computed]
-    public function getUser(){
+    public function getUser()
+    {
         return User::get();
         // dd(User::all());
     }
@@ -50,7 +51,7 @@ new class extends Component {
             'asigned_to' => 'array',
 
         ]);
-        dd($this->asigned_to);
+        // dd($this->asigned_to);
         $task = Task::Create(
             [
                 'title' => $this->title,
@@ -128,10 +129,10 @@ new class extends Component {
                     <div>
                         <label class="{{ $labelClass }}">Priority</label>
                         <select wire:model="priority" class="{{ $inputClass }}">
-                            
-                        <option value="">Select priority</option>
-   
-                        <option value="low">Low</option>
+
+                            <option value="">Select priority</option>
+
+                            <option value="low">Low</option>
                             <option value="medium">Medium</option>
                             <option value="high">High</option>
                         </select>
@@ -149,90 +150,96 @@ new class extends Component {
                         <label class="{{ $labelClass }}">Select2 Example</label>
                         <select id="abc" wire:model="asigned_to" multiple class="js-example-placeholder-single js-states w-full" multiple="multiple" style="width: 100%">
                             @if (!empty($this->getUser))
-                                @foreach ($this->getUser as $user)
-                                    <option value="{{ $user->id }}" class="{{ $inputClass }}">{{ $user->name }}</option>
-                                @endforeach
+                            @foreach ($this->getUser as $user)
+                            <option value="{{ $user->id }}" class="{{ $inputClass }}">{{ $user->name }}</option>
+                            @endforeach
                             @endif
                         </select>
                     </div>
-</div>
-
-<!-- Custom style to make Select2 match Tailwind input -->
-<style>
-    .select2-container--default .select2-selection--single {
-        padding: 0.75rem 1rem;
-        border: 1px solid #d4d4d8; /* zinc-300 */
-        border-radius: 0.5rem;
-        background-color: #fff;
-        color: #18181b;
-        transition: border-color 0.2s;
-        min-height: 44px;
-        display: flex;
-        align-items: center;
-    }
-    .dark .select2-container--default .select2-selection--single {
-        background-color: #3f3f46;
-        color: #fff;
-        border-color: #52525b;
-    }
-    .select2-container--default .select2-selection--single .select2-selection__rendered {
-        color: #374151;
-        line-height: 2.25rem;
-    }
-    .dark .select2-container--default .select2-selection--single .select2-selection__rendered {
-        color: #fff;
-    }
-    .select2-container--default .select2-selection--single .select2-selection__arrow {
-        height: 100%;
-        right: 10px;
-    }
-    .select2-dropdown {
-        background-color: #fff;
-        color: #18181b;
-        border: 1px solid #d4d4d8;
-        border-radius: 0.5rem;
-    }
-    .dark .select2-dropdown {
-        background-color: #3f3f46;
-        color: #fff;
-        border-color: #52525b;
-    }
-</style>
-                    
-
-                    <!-- Status -->
-                    @if($editMode)
-                    <div>
-                        <label class="{{ $labelClass }}">Status</label>
-                        <select wire:model="status" class="{{ $inputClass }}">
-                            <option value="0">Incomplete</option>
-                            <option value="1">Complete</option>
-                        </select>
-                        @error('status') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
-                    </div>
-                    @endif
-
-                    <!-- Buttons -->
-                    <div class="flex flex-col sm:flex-row gap-3 pt-4">
-                        <button wire:click="createTask"
-                            class="flex-1 bg-blue-600 text-white px-4 py-3 rounded-lg hover:bg-blue-700 
-                               dark:bg-blue-500 dark:hover:bg-blue-600 font-medium transition">
-                            {{ $editMode ? 'Update Task' : 'Save Task' }}
-                        </button>
-                        <button type="button" wire:click="resetForm"
-                            class="flex-1 bg-zinc-200 text-zinc-800 px-4 py-3 rounded-lg hover:bg-zinc-300 
-                               dark:bg-zinc-700 dark:text-zinc-100 dark:hover:bg-zinc-600 font-medium transition">
-                            Reset
-                        </button>
-                    </div>
-
-                </form>
             </div>
+
+            <!-- Custom style to make Select2 match Tailwind input -->
+            <style>
+                .select2-container--default .select2-selection--single {
+                    padding: 0.75rem 1rem;
+                    border: 1px solid #d4d4d8;
+                    /* zinc-300 */
+                    border-radius: 0.5rem;
+                    background-color: #fff;
+                    color: #18181b;
+                    transition: border-color 0.2s;
+                    min-height: 44px;
+                    display: flex;
+                    align-items: center;
+                }
+
+                .dark .select2-container--default .select2-selection--single {
+                    background-color: #3f3f46;
+                    color: #fff;
+                    border-color: #52525b;
+                }
+
+                .select2-container--default .select2-selection--single .select2-selection__rendered {
+                    color: #374151;
+                    line-height: 2.25rem;
+                }
+
+                .dark .select2-container--default .select2-selection--single .select2-selection__rendered {
+                    color: #fff;
+                }
+
+                .select2-container--default .select2-selection--single .select2-selection__arrow {
+                    height: 100%;
+                    right: 10px;
+                }
+
+                .select2-dropdown {
+                    background-color: #fff;
+                    color: #18181b;
+                    border: 1px solid #d4d4d8;
+                    border-radius: 0.5rem;
+                }
+
+                .dark .select2-dropdown {
+                    background-color: #3f3f46;
+                    color: #fff;
+                    border-color: #52525b;
+                }
+            </style>
+
+
+            <!-- Status -->
+            @if($editMode)
+            <div>
+                <label class="{{ $labelClass }}">Status</label>
+                <select wire:model="status" class="{{ $inputClass }}">
+                    <option value="0">Incomplete</option>
+                    <option value="1">Complete</option>
+                </select>
+                @error('status') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+            </div>
+            @endif
+
+            <!-- Buttons -->
+            <div class="flex flex-col sm:flex-row gap-3 pt-4">
+                <button wire:click="createTask"
+                    class="flex-1 bg-blue-600 text-white px-4 py-3 rounded-lg hover:bg-blue-700 
+                               dark:bg-blue-500 dark:hover:bg-blue-600 font-medium transition">
+                    {{ $editMode ? 'Update Task' : 'Save Task' }}
+                </button>
+                <button type="button" wire:click="resetForm"
+                    class="flex-1 bg-zinc-200 text-zinc-800 px-4 py-3 rounded-lg hover:bg-zinc-300 
+                               dark:bg-zinc-700 dark:text-zinc-100 dark:hover:bg-zinc-600 font-medium transition">
+                    Reset
+                </button>
+            </div>
+
+            </form>
         </div>
     </div>
-
-
 </div>
+
+
 
 <!-- jQuery and Select2 JS -->
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
@@ -244,17 +251,17 @@ new class extends Component {
             allowClear: true
         });
     }
-    document.addEventListener('DOMContentLoaded', function () {
+    document.addEventListener('DOMContentLoaded', function() {
         Select2();
-        $('#abc').on('change',function (e) {
-           let data = $(this).val();
-           @this.set('asigned_to', data);
+        $('#abc').on('change', function(e) {
+            let data = $(this).val();
+            @this.set('asigned_to', data);
         });
         Livewire.on('refreshSelect2', () => {
             @('#abc').Select2();
         });
     });
-    document.addEventListener('livewire:load', function () {
+    document.addEventListener('livewire:load', function() {
         Livewire.hook('message.processed', (message, component) => {
             initSelect2();
         });
